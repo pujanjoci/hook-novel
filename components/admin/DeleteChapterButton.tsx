@@ -36,7 +36,7 @@ export default function DeleteChapterButton({ id }: DeleteChapterButtonProps) {
       size="sm"
       onClick={handleDelete}
       disabled={isDeleting}
-      className="text-red-400 hover:text-red-600 hover:bg-red-50/10"
+      className="text-danger hover:text-danger hover:bg-danger-soft"
     >
       {isDeleting ? "Deleting..." : "Delete"}
     </Button>

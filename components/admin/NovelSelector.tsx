@@ -16,7 +16,7 @@ export default function NovelSelector({ novels, selectedId }: NovelSelectorProps
       className="text-sm bg-bg border border-border rounded-md px-3 py-2 font-sans focus:outline-none focus:border-accent"
       value={selectedId || ""}
       onChange={(e) => {
-        router.push(`/dashboard/chapters?novelId=${e.target.value}`);
+        router.push(`/admin/chapters?novelId=${e.target.value}`);
       }}
     >
       <option value="" disabled>Select a novel...</option>

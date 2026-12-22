@@ -20,7 +20,7 @@ export default function Textarea({
       {label && (
         <label
           htmlFor={textareaId}
-          className="block text-sm text-text-muted font-sans"
+          className="block text-xs font-medium text-text-secondary font-sans"
         >
           {label}
         </label>
@@ -29,18 +29,18 @@ export default function Textarea({
         id={textareaId}
         className={cn(
           "w-full px-3 py-2 text-sm font-sans",
-          "bg-bg text-text placeholder:text-text-muted/60",
-          "border border-border rounded-md",
+          "bg-bg text-text placeholder:text-text-muted/70",
+          "border border-border rounded-lg",
           "transition-colors resize-y min-h-32",
-          "focus:outline-none focus:border-accent",
+          "focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft",
           "disabled:opacity-50 disabled:cursor-not-allowed",
-          error && "border-red-400",
+          error && "border-danger focus:border-danger focus:ring-danger-soft",
           className
         )}
         {...props}
       />
       {error && (
-        <p className="text-xs text-red-400" role="alert">
+        <p className="text-xs text-danger" role="alert">
           {error}
         </p>
       )}

@@ -53,7 +53,7 @@ export default function NovelForm({ initialData }: NovelFormProps) {
         await createNovel(payload as Parameters<typeof createNovel>[0]);
       }
       
-      router.push("/dashboard/novels");
+      router.push("/admin/novels");
       router.refresh();
     } catch (err) {
       setError(

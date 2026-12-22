@@ -76,10 +76,19 @@ export interface ApiResponse<T> {
   error?: string;
 }
 
+export type ReaderTheme = "paper" | "sepia" | "night";
+export type ReaderFontFamily = "serif" | "sans";
+export type ReaderLineHeight = "compact" | "comfortable" | "airy";
+export type ReaderWidth = "narrow" | "book" | "wide";
+
 /** Reader preferences persisted to localStorage */
 export interface ReaderPreferences {
-  fontSize: "sm" | "md" | "lg";
+  fontSize: "sm" | "md" | "lg" | "xl";
   darkMode: boolean;
+  theme: ReaderTheme;
+  fontFamily: ReaderFontFamily;
+  lineHeight: ReaderLineHeight;
+  readingWidth: ReaderWidth;
 }
 
 /** Admin dashboard statistics */

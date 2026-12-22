@@ -47,7 +47,7 @@ export default function ChapterForm({ novelId, initialData }: ChapterFormProps) 
         await createChapter({ ...formData, novelId } as Parameters<typeof createChapter>[0]);
       }
       
-      router.push(`/dashboard/chapters?novelId=${novelId}`);
+      router.push(`/admin/chapters?novelId=${novelId}`);
       router.refresh();
     } catch (err) {
       setError(

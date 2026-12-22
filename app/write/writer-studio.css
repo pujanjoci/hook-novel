@@ -1,0 +1,204 @@
+/* Scoped CSS tokens & typography for /admin (Novel Builder Writer Studio) */
+
+.writer-studio {
+  color-scheme: dark;
+  --bg-canvas: #101214;
+  --bg-surface: #16191d;
+  --bg-elevated: #1e2228;
+  --bg-subtle: #13161a;
+  --border-subtle: #262b32;
+  --border-strong: #383f4b;
+  --ink-primary: #eceae4;
+  --ink-secondary: #a6a8ae;
+  --ink-muted: #787d86;
+  --accent: #4e9a84;
+  --accent-hover: #5db098;
+  --accent-soft: rgba(78, 154, 132, 0.15);
+  --accent-ink: #0b1512;
+  --status-done: #4e9f76;
+  --status-drafting: #d49b4b;
+  --status-danger: #d96b6b;
+  --status-danger-soft: rgba(217, 107, 107, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+  /* Backward-compatible aliases for Story Bible subpages */
+  --background: var(--bg-canvas);
+  --foreground: var(--ink-primary);
+  --card-bg: var(--bg-surface);
+  --card-hover: var(--bg-elevated);
+  --border-hover: var(--border-strong);
+  --accent-primary: var(--accent);
+  --accent-muted: var(--accent-soft);
+  --text-muted: var(--ink-muted);
+  --text-secondary: var(--ink-secondary);
+
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.writer-studio.writer-light {
+  color-scheme: light;
+  --bg-canvas: #f8f7f4;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efece5;
+  --bg-subtle: #f4f1ea;
+  --border-subtle: #e3dfd6;
+  --border-strong: #cfc9bc;
+  --ink-primary: #1a1917;
+  --ink-secondary: #4a4741;
+  --ink-muted: #6e6a62;
+  --accent: #256d5b;
+  --accent-hover: #1d5748;
+  --accent-soft: rgba(37, 109, 91, 0.1);
+  --accent-ink: #faf9f6;
+  --status-done: #1e7a50;
+  --status-drafting: #9e6716;
+  --status-danger: #c03939;
+  --status-danger-soft: rgba(192, 57, 57, 0.1);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-popover: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+  --background: var(--bg-canvas);
+  --foreground: var(--ink-primary);
+  --card-bg: var(--bg-surface);
+  --card-hover: var(--bg-elevated);
+  --border-hover: var(--border-strong);
+  --accent-primary: var(--accent);
+  --accent-muted: var(--accent-soft);
+  --text-muted: var(--ink-muted);
+  --text-secondary: var(--ink-secondary);
+}
+
+@layer base {
+  .writer-studio h1,
+  .writer-studio h2,
+  .writer-studio h3,
+  .writer-studio h4,
+  .writer-studio h5,
+  .writer-studio h6 {
+    font-family: inherit;
+    color: inherit;
+  }
+}
+
+.writer-studio ::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink-primary);
+}
+
+.writer-studio input,
+.writer-studio textarea {
+  caret-color: var(--accent);
+}
+
+.writer-studio select,
+.writer-studio option,
+.writer-studio optgroup {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.transition-card {
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.manuscript-prose {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  line-height: 1.8;
+}
+
+.manuscript-sans {
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.75;
+}
+
+.story-textarea {
+  font-family: var(--font-geist-sans), sans-serif;
+  line-height: 1.6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rich text chapter prose editor */
+.rich-prose-editor {
+  outline: none;
+  word-break: break-word;
+}
+
+.rich-prose-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.rich-prose-editor p {
+  margin: 0 0 0.85em 0;
+}
+
+.rich-prose-editor p:last-child {
+  margin-bottom: 0;
+}
+
+.rich-prose-editor strong,
+.rich-prose-editor b {
+  font-weight: 600;
+}
+
+.rich-prose-editor em,
+.rich-prose-editor i {
+  font-style: italic;
+}
+
+.rich-prose-editor u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.rich-prose-editor s,
+.rich-prose-editor strike,
+.rich-prose-editor del {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.rich-prose-editor blockquote {
+  margin: 1em 0;
+  padding: 0.25em 0 0.25em 1em;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.rich-prose-editor hr {
+  border: 0;
+  margin: 1.75em auto;
+  width: 6rem;
+  height: 1px;
+  background-color: var(--border-strong);
+}
+
+.rich-prose-editor ul,
+.rich-prose-editor ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+}
+
+.rich-prose-editor ul {
+  list-style-type: disc;
+}
+
+.rich-prose-editor ol {
+  list-style-type: decimal;
+}

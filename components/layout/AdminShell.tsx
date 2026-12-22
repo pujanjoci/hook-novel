@@ -1,13 +1,29 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  ArrowLeft,
+  BookMarked,
+  BookOpen,
+  FileText,
+  LayoutDashboard,
+  Menu,
+  Moon,
+  PenLine,
+  Settings,
+  Sun,
+  X,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReader } from "@/hooks/useReader";
 
 const ADMIN_NAV = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/dashboard/novels", label: "Novels" },
-  { href: "/dashboard/chapters", label: "Chapters" },
+  { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/novels", label: "Novels", icon: BookOpen },
+  { href: "/admin/chapters", label: "Chapters", icon: FileText },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 
 export default function AdminShell({
@@ -16,35 +32,43 @@ export default function AdminShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const { darkMode, toggleDarkMode, isMounted } = useReader();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  // Close sidebar when pathname changes
-  useEffect(() => {
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setIsSidebarOpen(false);
-  }, [pathname]);
+  }
 
   return (
-    <div className="flex min-h-screen bg-bg">
-      {/* Mobile Header Toggle */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-surface border-b border-border px-4 flex items-center justify-between z-30">
-        <Link href="/" className="font-serif text-lg tracking-tight text-text">
-          hook<span className="text-text-muted">novel</span>
+    <div className="flex min-h-screen bg-bg text-text">
+      {/* Mobile Header */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-surface border-b border-border px-4 flex items-center justify-between z-30">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 font-serif text-lg font-medium tracking-tight text-text"
+        >
+          <BookMarked className="w-4.5 h-4.5 text-accent" />
+          <span>hooknovel</span>
+          <span className="text-[10px] font-sans font-medium px-1.5 py-0.5 rounded-md bg-accent-soft text-accent">
+            Admin
+          </span>
         </Link>
         <button
+          type="button"
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="p-2 text-text hover:text-accent transition-colors"
+          className="p-2 rounded-lg text-text-secondary hover:text-text hover:bg-elevated transition-colors cursor-pointer"
           aria-label="Toggle Navigation"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isSidebarOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-          </svg>
+          {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Backdrop for mobile */}
+      {/* Mobile Backdrop */}
       {isSidebarOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
+          className="lg:hidden fixed inset-0 bg-black/45 backdrop-blur-[1px] z-40"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
@@ -52,80 +76,86 @@ export default function AdminShell({
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 w-64 lg:w-56 shrink-0 border-r border-border bg-surface z-50 transform transition-transform duration-300 lg:relative lg:translate-x-0",
+          "fixed inset-y-0 left-0 w-64 lg:w-60 shrink-0 border-r border-border bg-surface z-50 flex flex-col transform transition-transform duration-200 lg:relative lg:translate-x-0",
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="p-6 hidden lg:block">
+        <div className="px-5 h-15 border-b border-border flex items-center justify-between shrink-0">
           <Link
             href="/"
-            className="font-serif text-lg tracking-tight text-text"
+            className="inline-flex items-center gap-2 font-serif text-lg font-medium tracking-tight text-text"
             aria-label="Return to public site"
           >
-            hook
-            <span className="text-text-muted">novel</span>
+            <BookMarked className="w-4.5 h-4.5 text-accent" />
+            <span>hooknovel</span>
           </Link>
-          <p className="text-xs text-text-muted mt-1 tracking-wide uppercase">
+          <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-accent-soft text-accent">
             Admin
-          </p>
+          </span>
         </div>
 
-        <div className="lg:hidden p-6 border-b border-border mb-4">
-           <p className="text-xs text-text-muted tracking-wide uppercase">
-            Admin Menu
-          </p>
-        </div>
+        <nav aria-label="Admin navigation" className="p-3 flex-1 space-y-1">
+          {ADMIN_NAV.map(({ href, label, icon: Icon }) => {
+            const isActive =
+              href === "/admin"
+                ? pathname === "/admin"
+                : pathname.startsWith(href);
 
-        <nav aria-label="Admin navigation" className="px-3 pb-6 flex flex-col h-full lg:h-auto">
-          <ul className="list-none m-0 p-0 space-y-1">
-            {ADMIN_NAV.map(({ href, label }) => {
-              const isActive =
-                href === "/dashboard"
-                  ? pathname === "/dashboard"
-                  : pathname.startsWith(href);
-
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className={cn(
-                      "block px-3 py-2 text-sm rounded-md transition-colors",
-                      isActive
-                        ? "bg-accent text-bg font-medium"
-                        : "text-text-muted hover:text-text hover:bg-surface"
-                    )}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="mt-auto lg:hidden pt-4 border-t border-border">
-             <Link
-              href="/"
-              className="flex items-center px-3 py-2 text-sm text-text-muted hover:text-text transition-colors"
-            >
-              &larr; Back to site
-            </Link>
-          </div>
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={cn(
+                  "flex items-center gap-2.5 px-3 py-2 text-sm rounded-lg transition-colors",
+                  isActive
+                    ? "bg-accent-soft text-accent font-medium"
+                    : "text-text-secondary hover:text-text hover:bg-elevated"
+                )}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Desktop Back to site link */}
-        <div className="hidden lg:block px-6 mt-auto pb-6 border-t border-border pt-4">
+        <div className="p-3 border-t border-border space-y-1.5 shrink-0">
           <Link
-            href="/"
-            className="text-xs text-text-muted hover:text-text transition-colors"
+            href="/write"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-accent bg-accent-soft/60 hover:bg-accent-soft transition-colors"
           >
-            &larr; Back to site
+            <PenLine className="w-3.5 h-3.5 shrink-0" />
+            <span>Open Writer Studio</span>
           </Link>
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-text-secondary hover:text-text hover:bg-elevated transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Public Site</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={toggleDarkMode}
+              className="p-1.5 rounded-lg border border-border bg-bg text-text-secondary hover:text-text hover:bg-elevated transition-colors cursor-pointer"
+              aria-label="Toggle dark mode"
+            >
+              {isMounted && darkMode ? (
+                <Sun className="w-3.5 h-3.5" />
+              ) : (
+                <Moon className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
         </div>
       </aside>
 
-      {/* Main content area */}
-      <main className="flex-1 min-w-0 pt-16 lg:pt-0">
-        <div className="p-4 md:p-8 max-w-5xl mx-auto">{children}</div>
+      {/* Main Content */}
+      <main className="flex-1 min-w-0 pt-14 lg:pt-0">
+        <div className="p-5 sm:p-8 max-w-5xl mx-auto">{children}</div>
       </main>
     </div>
   );
